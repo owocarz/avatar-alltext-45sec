@@ -1,0 +1,37 @@
+{
+  "name": "FUECO – alarm gdy poczta przestanie działać",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b2000000-0000-4000-8000-000000000001",
+      "name": "Błąd w workflow",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [0, 300]
+    },
+    {
+      "parameters": {
+        "sendTo": "WPISZ_SWOJ_PRYWATNY_EMAIL",
+        "subject": "=⚠️ n8n: błąd w „{{ $json.workflow.name }}”",
+        "emailType": "text",
+        "message": "=Workflow: {{ $json.workflow.name }}\nWęzeł: {{ $json.execution.lastNodeExecuted }}\nBłąd: {{ $json.execution.error.message }}\nCzas: {{ $now.setZone('Europe/Warsaw').toFormat('yyyy-MM-dd HH:mm') }}\nLink: {{ $json.execution.url }}",
+        "options": {}
+      },
+      "id": "b2000000-0000-4000-8000-000000000002",
+      "name": "Wyślij alarm (Gmail prywatny)",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [260, 300],
+      "credentials": {
+        "gmailOAuth2": { "id": "", "name": "Gmail account" }
+      }
+    }
+  ],
+  "connections": {
+    "Błąd w workflow": {
+      "main": [[{ "node": "Wyślij alarm (Gmail prywatny)", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": { "executionOrder": "v1" },
+  "pinData": {}
+}
